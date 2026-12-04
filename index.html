@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b3540">
+  <title>Puente Aventura VR · Minijuego 3D / Meta Quest</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+  </script>
+</head>
+<body>
+  <main id="escena" aria-label="Mundo de aventuras 3D en el puente"></main>
+  <div id="mira" aria-hidden="true"><span></span></div>
+
+  <div id="portada" role="dialog" aria-labelledby="titulo" aria-modal="true">
+    <div class="marca">PRÁCTICA 3.7 <span>·</span> THREE.JS + WEBXR</div>
+    <div class="logo">🌉 <span>PUENTE AVENTURA</span> <b>VR</b></div>
+    <h1 id="titulo">Tu propio mundo de aventuras</h1>
+    <p class="lead">Explora el puente al atardecer, supera cuatro retos, conoce personajes y gana puntos en un parque de minijuegos inspirado en los mundos sociales 3D.</p>
+    <div class="retos">
+      <div><span class="emoji">💎</span><b>Caza de cristales</b><small>12 tesoros repartidos por el mapa</small></div>
+      <div><span class="emoji">🧱</span><b>Islas del salto</b><small>6 plataformas de parkour</small></div>
+      <div><span class="emoji">🎯</span><b>Dianas de luz</b><small>6 retos de puntería virtual</small></div>
+      <div><span class="emoji">⚡</span><b>Reflejos Express</b><small>30 segundos para tocar objetivos</small></div>
+    </div>
+    <p class="subintro">PC: WASD · ratón · Espacio · F &nbsp; | &nbsp; Meta Quest: joysticks · A/X · gatillo</p>
+    <button id="jugar" class="principal">▶ ENTRAR AL MUNDO</button>
+    <p class="autores">Julio Emanuel Díaz Jiménez · Jocelyn Patricia Pérez Gómez</p>
+  </div>
+
+  <div id="hud">
+    <div class="hud-header"><div><span class="dot"></span><strong>PUENTE AVENTURA</strong><small>MINIJUEGO 3D + VR</small></div><span class="pill">🌇 Atardecer</span></div>
+    <div class="score-card"><div>⭐ PUNTUACIÓN</div><strong id="score">0</strong><small>PUNTOS</small></div>
+    <div class="misiones">
+      <div class="mision"><span>💎 Cristales</span><b id="cristales">0/12</b></div>
+      <div class="mision"><span>🧱 Parkour</span><b id="parkour">0/6</b></div>
+      <div class="mision"><span>🎯 Dianas de luz</span><b id="dianas">0/6</b></div>
+      <div class="mision"><span>⚡ Reflejos Express</span><b id="reflejos">0 récord</b></div>
+      <div class="mision"><span>🧑‍🤝‍🧑 Amigos NPC</span><b id="npc">0/4</b></div>
+      <div class="mision"><span>💠 Balizas</span><b id="puntos">0 / 5</b></div>
+    </div>
+    <div id="progreso">Misiones terminadas: 0/4</div>
+    <div id="reflejos-tiempo">⚡ Reflejos: inicia la ronda en la zona naranja</div>
+    <div id="estado" role="status" aria-live="polite">Preparando mundo...</div>
+    <div class="acciones">
+      <button id="musica" aria-pressed="false">♫ Música</button>
+      <button id="mirar">⌖ Mirar</button>
+      <button id="ayuda">? Ayuda</button>
+    </div>
+    <p id="estado-raton">Pulsa Iniciar para controlar la cámara. Esc libera el cursor.</p>
+    <div id="pequeno-estado">Choques: <span id="choques">0</span></div>
+  </div>
+
+  <div id="instrucciones"><strong>🗺️ ZONAS DEL MAPA</strong><span>← Parkour</span><span>↑ Plaza / balizas</span><span>→ Dianas y reflejos</span></div>
+  <div id="pie"><b>Puente Aventura VR</b> · Julio Emanuel Díaz Jiménez y Jocelyn Patricia Pérez Gómez · Graficación</div>
+  <div id="miraHelp">✦ Apunta con la mira y pulsa <b>F</b> para interactuar</div>
+  <audio id="audio-fondo" src="assets/musica.mp3" preload="none" loop></audio>
+  <audio id="audio-chime" src="assets/chime.mp3" preload="none"></audio>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root{--ink:#eef7ff;--muted:#9bbcca;--gold:#f3cf85;--mint:#87ecc1;--border:#89c9d33f}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a25;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+#escena{position:fixed;inset:0}#escena canvas{display:block}
+#portada{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(790px,calc(100vw - 24px));padding:35px 39px 28px;text-align:center;background:linear-gradient(155deg,#142939f7,#1c3740f5 60%,#273642f5);border:1px solid #e5bd777f;border-radius:24px;box-shadow:0 25px 100px #07121be8;backdrop-filter:blur(18px)}
+#portada .marca{font-size:11px;font-weight:800;letter-spacing:.21em;color:#8cded6}.marca span{color:#f8d493}
+.logo{display:flex;align-items:center;justify-content:center;gap:9px;font-size:25px;margin:16px auto 2px;font-weight:950;letter-spacing:.018em;color:white}.logo b{background:#eac37a;color:#182637;padding:5px 9px;border-radius:9px;font-size:15px}
+#portada h1{font-size:clamp(20px,3.4vw,33px);margin:10px 0 10px;font-weight:750}
+.lead{font-size:14px;line-height:1.6;color:#c5e0e3;max-width:635px;margin:0 auto 22px}
+.retos{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;text-align:left;margin-bottom:20px}
+.retos>div{padding:15px 14px;background:#ffffff0c;border:1px solid #a5e6dc33;border-radius:14px;min-height:117px;display:flex;flex-direction:column;gap:5px}
+.retos .emoji{font-size:24px}.retos b{font-size:13px;color:#fff1d6}.retos small{font-size:11px;color:#9abfc7;line-height:1.45}
+.subintro{font-size:12px;color:#a8d1d5;margin:14px 0}.principal{width:min(380px,95%);background:linear-gradient(100deg,#f1d392,#e2ae61);color:#1a333c;font-weight:950;font-size:13px;padding:15px 18px;border-radius:11px;border:0;letter-spacing:.085em;box-shadow:0 4px 20px #ddaf623b;cursor:pointer}.principal:hover{filter:brightness(1.1)}.autores{font-size:11px;color:#8dabb6;margin:17px auto 0}
+#hud{position:fixed;z-index:5;top:16px;left:16px;width:275px;max-width:calc(100vw - 32px);background:#102536ed;border:1px solid var(--border);border-radius:18px;padding:15px 15px 13px;box-shadow:0 9px 39px #07121a9e;backdrop-filter:blur(10px)}
+.hud-header{display:flex;align-items:center;justify-content:space-between;gap:4px}.hud-header strong{font-size:13px;letter-spacing:.065em;white-space:nowrap}.hud-header small{display:block;color:#86b8bd;font-size:9px;letter-spacing:.11em;margin:4px 0 0 13px}.dot{background:#74e6be;border-radius:100%;width:7px;height:7px;display:inline-block;vertical-align:middle;margin-right:6px;box-shadow:0 0 10px #74e6be}.pill{background:#f4b76c1e;border:1px solid #e7b36e4e;color:#ffd49b;padding:5px 7px;border-radius:12px;font-size:9px;white-space:nowrap}
+.score-card{display:flex;align-items:baseline;justify-content:space-between;gap:4px;background:linear-gradient(115deg,#bd834227,#7c5c3226);border:1px solid #f1c77b50;border-radius:11px;margin:15px 0 12px;padding:11px 12px}.score-card div{font-size:10px;color:#edd2a4;font-weight:800;letter-spacing:.06em}.score-card strong{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:#ffe19a}.score-card small{font-size:8px;letter-spacing:.06em;color:#e9c484}
+.misiones{display:grid;gap:2px}.mision{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 6px;border-bottom:1px solid #92c5cd20;font-size:12px}.mision b{font-size:12px;color:#f9d68b;font-variant-numeric:tabular-nums}
+#progreso{font-size:10px;color:#8ce1c7;margin-top:10px}#estado{font-size:12px;color:#dcefd7;background:#163b3d80;padding:8px 9px;min-height:37px;line-height:1.4;border-left:2px solid #79dec0;border-radius:4px;margin:10px 0}
+.acciones{display:flex;gap:6px}.acciones button{flex:1;background:#d3e6df;color:#16303f;font-weight:800;border:0;border-radius:8px;padding:9px 5px;font-size:10.5px;cursor:pointer}.acciones button:hover{background:#f4d592}
+#estado-raton{font-size:10px;line-height:1.35;color:#a6bbcf;margin:8px 0 5px}#pequeno-estado{font-size:10px;color:#829da9}
+#instrucciones{position:fixed;z-index:3;right:17px;top:18px;display:flex;gap:10px;align-items:center;background:#102536d9;border:1px solid #94d0d146;border-radius:14px;padding:10px 12px;font-size:12px;backdrop-filter:blur(7px)}#instrucciones strong{color:#e9ce91}#instrucciones span{color:#e3f5fb}
+#pie{position:fixed;bottom:10px;right:15px;font-size:11px;color:#bed5dd;background:#102535bc;padding:8px 12px;border-radius:8px;z-index:3}
+#mira{position:fixed;top:50%;left:50%;z-index:2;transform:translate(-50%,-50%);width:22px;height:22px;pointer-events:none}#mira:before,#mira:after{content:"";position:absolute;background:#ffdf93;box-shadow:0 0 4px #10283c}
+#mira:before{height:2px;width:17px;left:2px;top:10px}#mira:after{height:17px;width:2px;left:10px;top:2px}#mira span{position:absolute;inset:6px;border:1px solid #ffe5ab;border-radius:100%}
+#miraHelp{position:fixed;top:calc(50% + 22px);left:50%;transform:translateX(-50%);font-size:10px;color:#e9debd;text-shadow:0 2px 5px #152533;z-index:2;pointer-events:none}
+@media(max-width:860px){#instrucciones{top:auto;bottom:50px;right:10px;gap:8px;font-size:10px}#pie{display:none}}
+@media(max-width:620px){#portada{padding:24px 14px}.retos{gap:5px}.retos>div{padding:8px 7px}.retos b{font-size:11px}.retos small{font-size:9px}.lead{font-size:12px}#hud{width:220px;left:6px;top:6px;padding:9px}#instrucciones{flex-wrap:wrap;max-width:calc(100vw - 240px);top:7px;bottom:auto}#instrucciones strong{width:100%}.score-card strong{font-size:23px}.hud-header strong{font-size:10px}.pill{display:none}.mision{font-size:10px;padding:6px}}
+@media(max-height:640px){#portada{max-height:98vh;overflow-y:auto;padding-top:13px;padding-bottom:13px}.retos>div{min-height:0}.lead{margin-bottom:12px}.logo{margin-top:6px}}
+
+/* Cuarta misión y cronómetro de Reflejos Express. */
+.retos{grid-template-columns:repeat(4,minmax(0,1fr))}
+#reflejos-tiempo{padding:8px 11px;margin:8px 0 0;border:1px solid #d5bd7554;border-radius:10px;background:#efba5d13;color:#ffe1a4;font-size:11px;font-weight:700;line-height:1.5}
+@media(max-width:740px){.retos{grid-template-columns:repeat(2,minmax(0,1fr))}#portada{max-height:94vh;overflow:auto}}
+@media(max-width:430px){.retos>div{padding:9px 10px;min-height:90px}.retos .emoji{font-size:17px}.retos b{font-size:11px}.retos small{font-size:10px}}
