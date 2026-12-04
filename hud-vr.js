@@ -39,7 +39,7 @@ export function crearHUDVR(escena) {
     ctx.fillStyle = color;
     ctx.fillText(String(text),x,y);
   }
-  function dibujar(estado, balizas, farolas, sello) {
+  function dibujar(estado, balizas, farolas, corriendo) {
     ctx.clearRect(0,0,1024,1240);
     rectRedondeado(18,18,988,1204,50,'rgba(8,22,34,.91)');
     ctx.strokeStyle='rgba(137,213,222,.70)';ctx.lineWidth=6;
@@ -47,6 +47,7 @@ export function crearHUDVR(escena) {
     rectRedondeado(48,46,928,130,25,'#17384a');
     texto('PUENTE AVENTURA  /  VR',78,105,49,'#a7ede3');
     texto('TU PROGRESO EN VIVO',78,151,28,'#c8dbe6', 'left', 500);
+    texto(corriendo ? '● CORRIENDO' : '● CAMINANDO',948,151,27,corriendo?'#fdd893':'#9be6d9','right',650);
 
     texto('PUNTUACIÓN',74,253,42,'#cbdbe6');
     texto(estado.puntos.toLocaleString('es-MX'),946,284,104,'#ffe2a0','right',800);
@@ -73,19 +74,19 @@ export function crearHUDVR(escena) {
     texto(estado.reflejosActivo ? 'REFLEJOS EXPRESS EN CURSO' : 'RETOS Y PUNTOS',86,1080,38,'#ffe4a6');
     texto(estado.reflejosActivo
       ? `${Math.ceil(estado.reflejosTiempo)} s    |    Aciertos: ${estado.reflejosActual}`
-      : 'GATILLO: INTERACTUAR   /   A o X: SALTAR',86,1126,32,'#def2f7');
+      : 'A/X: SALTAR   ·   AGARRE: CORRER',86,1126,32,'#def2f7');
     texto('El panel te sigue al mirar alrededor',79,1190,27,'#b7cfd8','left',500);
     textura.needsUpdate = true;
   }
 
-  function actualizar(dt, presentando, camaraXR, estado, balizas, farolas) {
+  function actualizar(dt, presentando, camaraXR, estado, balizas, farolas, corriendo=false) {
     panel.visible = presentando;
     if (!presentando) { colocado = false; return; }
     // Evitamos redibujar la textura cuando no hay cambios de puntuación/tiempo.
     const sello = [estado.puntos,estado.cristales,estado.parkour,estado.dianas,estado.npc,
       balizas,farolas,estado.reflejosMejor,estado.reflejosActual,
-      estado.reflejosActivo ? Math.ceil(estado.reflejosTiempo) : '-',estado.reflejosActivo].join('|');
-    if (sello !== ultimaImagen) { ultimaImagen=sello; dibujar(estado,balizas,farolas,sello); }
+      estado.reflejosActivo ? Math.ceil(estado.reflejosTiempo) : '-',estado.reflejosActivo,corriendo].join('|');
+    if (sello !== ultimaImagen) { ultimaImagen=sello; dibujar(estado,balizas,farolas,corriendo); }
 
     camaraXR.updateMatrixWorld(true);
     camaraXR.getWorldPosition(ubicacion);

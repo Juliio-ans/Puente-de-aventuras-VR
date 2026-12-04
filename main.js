@@ -3,6 +3,7 @@ import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { instalarExpansion } from './expansion.js';
 import { crearHUDVR } from './hud-vr.js';
+import { accionesQuest } from './controles-xr.js';
 
 // PRÁCTICA 3.7: Continuación en primera persona de Centinela del puente (3.4 y 3.5).
 const TOTAL_BALIZAS = 5;
@@ -14,6 +15,9 @@ const RADIO_JUGADOR = .62;
 const FACTOR_AVANCE_VR = -1;
 const FACTOR_LATERAL_VR = 1;
 const VELOCIDAD_GIRO_VR = 0.82; // rad/s (aprox. 47°/s), giro progresivo.
+const VELOCIDAD_CAMINAR_VR = 2.6;
+const VELOCIDAD_CORRER_VR = 5.0; // Mantener el agarre lateral (squeeze).
+const SUAVIZADO_CARRERA_VR = 4.8; // Evita arrancadas y frenazos bruscos en el visor.
 
 const GRAVEDAD = 18;
 const IMPULSO_SALTO = 6.6; // Salto moderado, especialmente en VR.
@@ -610,6 +614,8 @@ const derecha=new THREE.Vector3();
 const rumbo=new THREE.Vector3();
 const movimientoStick=new THREE.Vector2();
 let giroSuaveVR=0;
+let velocidadActualVR=VELOCIDAD_CAMINAR_VR;
+let corriendoVR=false;
 const botonMusicaMandoVR=new WeakMap();
 function aplicarDireccion(ax,ay,velocidad,dt) {
   camara.getWorldDirection(adelante);
@@ -647,18 +653,19 @@ function navegar(dt) {
   if(!iniciado) return;
   if(render.xr.isPresenting) {
     let ejeX=0,ejeY=0,rotar=0;
+    let agarrePulsado=false;
     const sesion=render.xr.getSession();
     for(const entrada of sesion?.inputSources ?? []) {
-      const botones=entrada.gamepad?.buttons;
-      // A (derecha) o X (izquierda): salto al pulsar una vez.
-      const pulsadoSalto=Boolean(botones?.[3]?.pressed);
-      if(pulsadoSalto && !saltoBotonVR.get(entrada)) saltar();
-      saltoBotonVR.set(entrada,pulsadoSalto);
-      // B/Y permite pausar/reproducir la música sin volver al navegador.
-      // Si el navegador bloquea reproducción por gamepad, usar gatillo en panel VR.
-      const pulsadoMusica=Boolean(botones?.[4]?.pressed);
-      if(pulsadoMusica && !botonMusicaMandoVR.get(entrada)) void alternarMusica();
-      botonMusicaMandoVR.set(entrada,pulsadoMusica);
+      const acciones=accionesQuest(entrada);
+      // El índice 3 es el clic del joystick, NO el botón A/X.
+      // El 4 corresponde a A/X y permite brincar sin apretar la palanca.
+      if(acciones.saltar && !saltoBotonVR.get(entrada)) saltar();
+      saltoBotonVR.set(entrada,acciones.saltar);
+      // El índice 5 corresponde a B/Y; el gatillo queda libre para interactuar.
+      if(acciones.musica && !botonMusicaMandoVR.get(entrada)) void alternarMusica();
+      botonMusicaMandoVR.set(entrada,acciones.musica);
+      // Mantener apretado el agarre lateral de cualquiera de los mandos para correr.
+      agarrePulsado ||= acciones.correr;
       const [x,y]=ejesStick(entrada);
       if(entrada.handedness==='left') {
         ejeX=zonaMuerta(x)*FACTOR_LATERAL_VR;
@@ -666,14 +673,20 @@ function navegar(dt) {
       }
       if(entrada.handedness==='right') rotar=zonaMuerta(x,.24);
     }
+    // El sprint solo afecta al desplazamiento; conserva salto, giro e interacciones.
+    corriendoVR=agarrePulsado && Math.hypot(ejeX,ejeY)>.08;
+    const velocidadObjetivo=agarrePulsado ? VELOCIDAD_CORRER_VR : VELOCIDAD_CAMINAR_VR;
+    velocidadActualVR=THREE.MathUtils.damp(velocidadActualVR,velocidadObjetivo,SUAVIZADO_CARRERA_VR,dt);
     // Suavizado para evitar cambios repentinos de velocidad y orientación.
     movimientoStick.x=THREE.MathUtils.damp(movimientoStick.x,ejeX,7.5,dt);
     movimientoStick.y=THREE.MathUtils.damp(movimientoStick.y,ejeY,7.5,dt);
-    aplicarDireccionVR(movimientoStick.x,movimientoStick.y,2.6,dt);
+    aplicarDireccionVR(movimientoStick.x,movimientoStick.y,velocidadActualVR,dt);
     giroSuaveVR=THREE.MathUtils.damp(giroSuaveVR,-rotar*VELOCIDAD_GIRO_VR,6,dt);
     jugador.rotation.y+=giroSuaveVR*dt;
   } else {
     giroSuaveVR=0; movimientoStick.set(0,0);
+    velocidadActualVR=VELOCIDAD_CAMINAR_VR;
+    corriendoVR=false;
     const ax=Number(teclas.has('KeyD')||teclas.has('ArrowRight'))-Number(teclas.has('KeyA')||teclas.has('ArrowLeft'));
     const ay=Number(teclas.has('KeyW')||teclas.has('ArrowUp'))-Number(teclas.has('KeyS')||teclas.has('ArrowDown'));
     aplicarDireccion(ax,ay,teclas.has('ShiftLeft')||teclas.has('ShiftRight') ? 6 : 3.1,dt);
@@ -709,11 +722,13 @@ render.xr.addEventListener('sessionstart',()=>{
   iniciado=true;
   portada.style.display='none';
   document.querySelector('#mira').style.display='none';
-  mensaje.textContent='VR listo: marcador flotante, 4 misiones, gatillos para jugar y música B/Y.';
+  mensaje.textContent='VR listo: A/X salta, agarre lateral corre, gatillo interactúa y B/Y controla la música.';
 });
 render.xr.addEventListener('sessionend',()=>{
   movimientoStick.set(0,0);
   giroSuaveVR=0;
+  velocidadActualVR=VELOCIDAD_CAMINAR_VR;
+  corriendoVR=false;
   document.querySelector('#mira').style.display='';
   mensaje.textContent='Modo PC. Explora con WASD y selecciona con F.';
 });
@@ -727,7 +742,7 @@ render.setAnimationLoop(()=>{
   mirarBalizas(dt);
   expansion?.actualizar(dt,t);
   hudVR.actualizar(dt,render.xr.isPresenting,render.xr.getCamera(camara),expansion.estado,
-    balizas.filter(b=>b.activa).length,farolas.filter(f=>f.encendida).length);
+    balizas.filter(b=>b.activa).length,farolas.filter(f=>f.encendida).length,corriendoVR);
   for(const b of balizas) {
     b.orb.rotation.y+=dt*(b.activa ? 2.4 : .65);
     b.orb.position.y=1.18+Math.sin(t*2+b.indice)*.085;

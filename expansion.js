@@ -463,8 +463,8 @@ export function instalarExpansion({escena,jugador,seleccionables,obstaculos,mate
 
   // Zona central de controles VR visible dentro del mundo, además del panel existente.
   caja(-1.5,.33,45,13,.65,6,mate(0x425e6a));
-  etiqueta('COMO JUGAR',{sub:'WASD andar   |   ESPACIO saltar   |   F usar',width:10.8,height:1.65,x:-.8,y:3.9,z:41.9,color:'#9cdde4'});
-  etiqueta('META QUEST 3',{sub:'Joystick caminar/girar  |  A/X salto  |  Gatillo usar',width:10.8,height:1.65,x:-.8,y:2.15,z:41.9,color:'#efcf9b'});
+  etiqueta('COMO JUGAR',{sub:'WASD andar  |  SHIFT correr  |  ESPACIO saltar  |  F usar',width:10.8,height:1.65,x:-.8,y:3.9,z:41.9,color:'#9cdde4'});
+  etiqueta('META QUEST 3',{sub:'A/X salto  |  AGARRE correr  |  B/Y musica  |  Gatillo usar',width:10.8,height:1.65,x:-.8,y:2.15,z:41.9,color:'#efcf9b'});
   etiqueta('4 MISIONES + 5 BALIZAS',{sub:'Cristales  ·  Parkour  ·  Dianas  ·  Reflejos',width:9,height:1.28,x:0,y:4.2,z:28,color:'#b5e9af'});
   for(const [x,z,nombre,sub] of [[-35,-2,'META DEL SALTO','Consigue +200 puntos'],[31,-5,'ZONA DE PUNTERIA','Gatillo o F en las dianas'],[0,-44,'PASEO DE CRISTALES','Recogelos al caminar']]) {
     letrero(nombre,sub,x,z,{ancho:9,oro:'#9de4e4'});
